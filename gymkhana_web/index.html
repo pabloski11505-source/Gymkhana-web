@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gymkhana Histórica</title>
+<style>
+body{font-family:Arial;background-image:url('fondo.jpg');background-size:cover;margin:0;padding:20px;}
+h1{text-align:center;color:white;text-shadow:2px 2px 4px black;}
+.selector{margin:20px auto;text-align:center;background:rgba(255,255,255,0.8);width:60%;padding:15px;border-radius:10px;}
+table{width:80%;margin:20px auto;border-collapse:collapse;background:white;}
+th,td{border:1px solid #ccc;padding:8px;text-align:center;}
+.logo-container{display:flex;justify-content:center;gap:20px;margin-top:10px;}
+.logo-container img{height:80px;}
+</style>
+</head>
+<body>
+<h1>Gymkhana Histórica: El Legado Universitario</h1>
+
+<div class="logo-container">
+<img src="uah_logo.png">
+<img src="ccafyd_logo.png">
+</div>
+
+<div class="selector">
+<label>Selecciona tu grupo:</label>
+<select id="grupoSelect">
+<option value="">--Elegir--</option>
+<option value="Medicina" data-color="#8ec5ff">Medicina</option>
+<option value="CCAFYDE" data-color="#d2a864">CCAFYDE</option>
+<option value="Teleco" data-color="#c7c7c7">Telecomunicación</option>
+<option value="Industrial" data-color="#f7e673">Industrial</option>
+<option value="Informatica" data-color="#d39bff">Informática</option>
+<option value="Quimica" data-color="#7ff7d8">Química</option>
+<option value="Biologia" data-color="#7bff85">Biología</option>
+<option value="Fisio" data-color="#ff9ac2">Fisioterapia</option>
+<option value="Enfermeria" data-color="#ff7b7b">Enfermería</option>
+</select>
+</div>
+
+<div id="resultado"></div>
+
+<script>
+const ordenes={
+Medicina:[1,2,3,4,5,6,7,8,9],
+Enfermeria:[9,1,2,3,4,5,6,7,8],
+Fisio:[8,9,1,2,3,4,5,6,7],
+Biologia:[7,8,9,1,2,3,4,5,6],
+Quimica:[6,7,8,9,1,2,3,4,5],
+Informatica:[5,6,7,8,9,1,2,3,4],
+Industrial:[4,5,6,7,8,9,1,2,3],
+Teleco:[3,4,5,6,7,8,9,1,2],
+CCAFYDE:[2,3,4,5,6,7,8,9,1]
+};
+
+const horarios=[
+"9:30-9:45","9:45-10:00","10:00-10:15","10:15-10:30","10:30-10:45",
+"10:45-11:00","11:00-11:15","11:15-11:30","11:30-11:45"
+];
+
+const mapa = "<div style='text-align:center;margin-top:20px;'><img src='mapa.png' style='width:90%;border:3px solid #333;border-radius:10px;'></div>";
+
+document.getElementById("grupoSelect").addEventListener("change",function(){
+ const g=this.value;
+ const color=this.options[this.selectedIndex].dataset.color;
+ const cont=document.getElementById("resultado");
+ if(!g){cont.innerHTML="";return;}
+ let html="<table><tr><th>Horario</th><th>Posta</th></tr>";
+ for(let i=0;i<9;i++){
+   html+=`<tr><td>${horarios[i]}</td><td style='background:${color};'>Posta ${ordenes[g][i]}</td></tr>`;
+ }
+ html+="</table>"+mapa;
+ cont.innerHTML=html;
+});
+</script>
+
+</body>
+</html>
